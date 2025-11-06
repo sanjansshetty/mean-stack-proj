@@ -1,5 +1,7 @@
 import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { MovieListComponent } from "../movie-list/movie-list.component";
+import { MovieCollectionComponent } from "../movie-collection/movie-collection.component";
 
 @Component({
   selector: 'app-root',

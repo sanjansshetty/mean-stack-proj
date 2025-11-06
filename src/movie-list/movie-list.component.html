@@ -1,0 +1,26 @@
+<div class="container mt-4">
+    <h2>Actors</h2>
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let actor of actors" (click)="selectActor(actor.name)" style="cursor:pointer">
+                <td>{{ actor.id }}</td>
+                <td>{{ actor.name }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- <div *ngIf="selectedMovies.length">
+        <h3>Movies of {{ selectedActor }}</h3>
+        <ul class="list-group">
+            <li class="list-group-item" *ngFor="let movie of selectedMovies">
+                {{ movie.name }} - ₹{{ movie.bo }} Cr
+            </li>
+        </ul>
+    </div> -->
+</div>

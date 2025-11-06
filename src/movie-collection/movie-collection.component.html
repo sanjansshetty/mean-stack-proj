@@ -1,0 +1,8 @@
+<div *ngIf="selectedMovies && selectedMovies.length">
+    <h3 class="bg-blue-400">Movies of {{ selectedActor }}</h3>
+    <ul class="list-group">
+        <li class="list-group-item" *ngFor="let movie of selectedMovies">
+            {{ movie.name }} - ₹{{ movie.bo }} Cr
+        </li>
+    </ul>
+</div>

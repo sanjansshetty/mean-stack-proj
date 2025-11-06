@@ -1,0 +1,65 @@
+<div class="px-40 mt-10">
+  <div class="flex justify-between m-2">
+    <h1 class="text-2xl font-bold">{{ title }}</h1>
+    <button mat-raised-button color="primary" class="mr-4" [routerLink]="addLink">Add New {{titleName}}</button>
+  </div>
+
+  <div class="shadow">
+    <mat-form-field class="w-full">
+      <mat-label>Filter</mat-label>
+      <input matInput (keyup)="applyFilter($event)" placeholder="search" />
+    </mat-form-field>
+
+    <!-- <table mat-table [dataSource]="dataSource" matSort>
+      <ng-container *ngFor="let col of columnDefs" [matColumnDef]="col.key">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>{{ col.label }}</th>
+        <td mat-cell *matCellDef="let row"> {{ row[col.key] }} </td>
+      </ng-container> -->
+
+      <!-- <ng-container matColumnDef="action">
+        <th mat-header-cell *matHeaderCellDef>Action</th>
+        <td mat-cell *matCellDef="let row">
+          <button mat-raised-button color="accent" class="mr-4" [routerLink]="routerPrefix + row._id">Edit</button>
+          <button mat-raised-button color="warn" (click)="deleteItem(row._id)">Delete</button>
+        </td>
+      </ng-container> -->
+
+      <!-- <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+      <tr class="mat-row" *matNoDataRow>
+        <td class="mat-cell" colspan="4">No data matching the filter</td>
+      </tr>
+    </table> -->
+    <table mat-table [dataSource]="dataSource" matSort>
+  <ng-container *ngFor="let col of columnDefs" [matColumnDef]="col.key">
+    <th mat-header-cell *matHeaderCellDef mat-sort-header>{{ col.label }}</th>
+
+    <td mat-cell *matCellDef="let row">
+      <!-- Custom rendering for 'action' column -->
+      <ng-container *ngIf="col.key === 'action'; else defaultCell">
+        <button mat-raised-button color="accent" class="mr-4" [routerLink]="routerPrefix + row._id">Edit</button>
+        <button mat-raised-button color="warn" (click)="deleteItem(row._id)">Delete</button>
+      </ng-container>
+
+      <ng-template #defaultCell>
+        {{ row[col.key] }}
+      </ng-template>
+    </td>
+  </ng-container>
+
+  <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+  <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+  <tr class="mat-row" *matNoDataRow>
+    <td class="mat-cell" [attr.colspan]="displayedColumns.length">No data matching the filter</td>
+  </tr>
+</table>
+
+    <mat-paginator
+    [pageSizeOptions]="pageSizeOptions"
+    [showFirstLastButtons]="showFirstLastButtons"
+    [length]="length"
+    (page)="pageChange.emit($event)"
+  ></mat-paginator>
+    <!-- <mat-paginator [pageSizeOptions]="[5, 10, 25, 100]" aria-label="Select page"></mat-paginator> -->
+  </div>
+</div>

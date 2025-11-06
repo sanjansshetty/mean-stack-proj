@@ -1,0 +1,18 @@
+<app-data-table
+  [title]="'Manage Category'"
+  [titleName]="'Category'"
+  [addLink]="'/admin/categories/add'"
+  [routerPrefix]="'/admin/categories/'"
+  [dataSource]="dataSource"
+  [displayedColumns]="['_id', 'name', 'action']"
+  [columnDefs]="[
+    { key: '_id', label: 'ID' },
+  { key: 'name', label: 'Name' },
+  { key: 'action', label: 'Action' }
+  ]"
+  [pageSizeOptions]="[5, 10, 25, 100]"
+  [length]="totalLength"
+  [showFirstLastButtons]="true"
+      (pageChange)="handlePageChange($event)"
+></app-data-table>
+<!-- [showFirstLastButtons]="true" --parent passes the value to data table component -->
